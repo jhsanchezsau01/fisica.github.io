@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas de Física - Ingeniería de Sistemas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        
+        /* ========== ESTILOS DE LA CARÁTULA ========== */
+        .cover-page {
+            width: 210mm;
+            height: 297mm;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+        
+        .header-decoration {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 80px;
+            width: 100%;
+        }
+        
+        .university-section {
+            text-align: center;
+            padding: 40px 40px 20px 40px;
+        }
+        
+        .university-logo {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #667eea;
+            border: 3px solid #667eea;
+        }
+        
+        .university-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .faculty-name {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .career-name {
+            font-size: 16px;
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .main-content-cover {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 60px;
+        }
+        
+        .course-info {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .course-label {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .course-name {
+            font-size: 20px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .project-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .title-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .title-main {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .title-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .team-section {
+            margin-bottom: 40px;
+        }
+        
+        .team-label {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .team-members {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .member {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .member:last-child {
+            border-bottom: none;
+        }
+        
+        .member-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .member-name {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        .footer-info {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .date-location {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .year {
+            font-size: 18px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .footer-decoration {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 20px;
+            width: 100%;
+        }
+        
+        /* ========== ESTILOS DEL CONTENIDO ========== */
+        .content-page {
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+        }
+        
+        h1 {
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            padding: 10px;
+            background: #ecf0f1;
+            border-left: 5px solid #3498db;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+        
+        p {
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        
+        .problem-statement {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .question {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .solution-box {
+            background: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .code-block {
+            background: #f4f4f4;
+            padding: 12px;
+            border-left: 3px solid #27ae60;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+        
+        .result {
+            background: #d5f4e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media print {
+            .cover-page, .content-page {
+                margin: 0;
+                padding: 15mm;
+            }
+            
+            .page-break {
+                page-break-after: always;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== CARÁTULA ========== -->
+    <div class="cover-page">
+        <div class="header-decoration"></div>
+        
+        <div class="university-section">
+            <div class="university-logo">🎓</div>
+            <div class="university-name">UNIVERSIDAD CERSAR VALLEJO</div>
+            <div class="faculty-name">Facultad de Ingeniería</div>
+            <div class="career-name">Ingeniería de Sistemas</div>
+        </div>
+        
+        <div class="main-content-cover">
+            <div class="course-info">
+                <div class="course-label">Curso</div>
+                <div class="course-name">FÍSICA GENERAL</div>
+            </div>
+            
+            <div class="project-title">
+                <div class="title-box">
+                    <div class="title-main">
+                        PROBLEMAS DE FÍSICA APLICADA
+                    </div>
+                    <div class="title-subtitle">
+                        Vectores, Cinemática y Movimiento Parabólico
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <div class="team-label">Integrantes del equipo</div>
+                <div class="team-members">
+                    <div class="member">
+                        <div class="member-number">1</div>
+                        <div class="member-name">Escriba Zuñiga, Abraham Juan Jose</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-number">2</div>
+                        <div class="member-name">Sanchez Saldaña, Jhosep Andrei</div>
+                    </div>
+                    <div class="member">
+                        <div class="member-number">3</div>
+                        <div class="member-name">Sandoval Galdos, Jasir Sai</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-info">
+            <div class="date-location">Lima, Perú</div>
+            <div class="year">2025</div>
+        </div>
+        
+        <div class="footer-decoration"></div>
+    </div>
+
+    <!-- ========== CONTENIDO DE LOS PROBLEMAS ========== -->
+    <div class="content-page">
+        <h1>Problemas de Física <br> Ingeniería de Sistemas</h1>
+        
+<h2>Problema 1: Sistema de Posicionamiento de Drones (Vectores 3D)</h2>
+        
+        <div class="problem-statement">
+            <p>Un drone de vigilancia para un sistema de seguridad inteligente se encuentra en la posición <strong>A(10, 15, 25)</strong> metros respecto al origen (centro de un campus universitario). Debe moverse a la posición <strong>B(35, -5, 40)</strong> metros para inspeccionar un servidor.</p>
+            
+            <p class="question">a) Determine el vector desplazamiento del drone.</p>
+            <p class="question">b) Calcule la distancia total que recorrerá.</p>
+            <p class="question">c) Si el sistema requiere conocer el vector unitario de la trayectoria para orientar su cámara, calcúlelo.</p>
+        </div>
+        
+        <h3>RESOLUCIÓN:</h3>
+        
+        <div class="solution-box">
+            <p><strong>a) Vector desplazamiento:</strong></p>
+            <div class="code-block">Δr = B - A = (35, -5, 40) - (10, 15, 25)
+Δr = (35-10, -5-15, 40-25)
+Δr = (25, -20, 15) metros</div>
+            <div class="result">Δr = 25i - 20j + 15k metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>b) Distancia (magnitud del vector):</strong></p>
+            <div class="code-block">|Δr| = √(25² + (-20)² + 15²)
+|Δr| = √(625 + 400 + 225)
+|Δr| = √1250
+|Δr| = √(625 × 2)
+|Δr| = 25√2
+|Δr| ≈ 35.36 metros</div>
+            <div class="result">Distancia: 35.36 metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>c) Vector unitario:</strong></p>
+            <div class="code-block">û = Δr/|Δr| = (25, -20, 15)/(25√2)
+û = (25/(25√2), -20/(25√2), 15/(25√2))
+û = (1/√2, -0.8/√2, 0.6/√2)
+û = (0.707, -0.566, 0.424)</div>
+            <div class="result">û ≈ 0.707i - 0.566j + 0.424k</div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Problema 2: Proyectil de Señal WiFi (Movimiento Parabólico)</h2>
+        
+        <div class="problem-statement">
+            <p>En un sistema de comunicaciones de emergencia, se lanza un dispositivo portátil que transmite señal WiFi desde un edificio. El dispositivo se lanza con velocidad inicial de 20 m/s formando un ángulo de 53° con la horizontal, desde una altura de 30 metros.</p>
+            
+            <p class="question">a) ¿A qué distancia horizontal del edificio caerá el dispositivo?</p>
+            <p class="question">b) ¿Cuánto tiempo permanecerá en el aire transmitiendo?</p>
+            <p class="question">c) ¿Con qué velocidad impactará el suelo?</p>
+            <p class="question">d) Si el dispositivo debe caer en una zona de recepción ubicada entre 45 y 50 metros, ¿es viable esta configuración?</p>
+            
+            <p><em>(Use: sen 53° = 0.8, cos 53° = 0.6, g = 10 m/s²)</em></p>
+        </div>
+        
+        <h3>RESOLUCIÓN:</h3>
+        
+        <div class="solution-box">
+            <p><strong>Datos iniciales:</strong></p>
+            <ul>
+                <li>v₀ = 20 m/s</li>
+                <li>θ = 53°</li>
+                <li>h₀ = 30 m</li>
+                <li>g = 10 m/s²</li>
+            </ul>
+            
+            <p><strong>Componentes de la velocidad inicial:</strong></p>
+            <div class="code-block">v₀ₓ = v₀ cos(53°) = 20 × 0.6 = 12 m/s
+v₀ᵧ = v₀ sen(53°) = 20 × 0.8 = 16 m/s</div>
+            
+            <p><strong>Ecuaciones del movimiento:</strong></p>
+            <div class="code-block">x(t) = v₀ₓ × t = 12t
+y(t) = h₀ + v₀ᵧ × t - ½gt² = 30 + 16t - 5t²</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>a) Distancia horizontal (cuando y = 0):</strong></p>
+            <div class="code-block">0 = 30 + 16t - 5t²
+5t² - 16t - 30 = 0
+
+Usando la fórmula cuadrática:
+t = [16 ± √(256 + 600)]/10
+t = [16 ± √856]/10
+t = [16 ± 29.26]/10
+
+t₁ = 4.526 s (válido)
+t₂ = -1.326 s (no físico)
+
+x = 12 × 4.526 = 54.31 metros</div>
+            <div class="result">El dispositivo caerá a 54.31 metros del edificio</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>b) Tiempo en el aire:</strong></p>
+            <div class="result">t = 4.526 segundos</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>c) Velocidad de impacto:</strong></p>
+            <div class="code-block">vₓ = 12 m/s (constante)
+vᵧ = v₀ᵧ - gt = 16 - 10(4.526) = 16 - 45.26 = -29.26 m/s
+
+|v| = √(vₓ² + vᵧ²) = √(144 + 856.15)
+|v| = √1000.15 ≈ 31.62 m/s</div>
+            <div class="result">Velocidad de impacto: 31.62 m/s</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>d) Viabilidad:</strong></p>
+            <p>El dispositivo cae a 54.31 metros, que está <strong>FUERA</strong> del rango de 45-50 metros.</p>
+            <div class="result" style="background: #f8d7da; color: #721c24;">NO es viable esta configuración</div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Problema 3: Sensor de Caída Libre para Smartphones</h2>
+        
+        <div class="problem-statement">
+            <p>Un ingeniero de sistemas está desarrollando un algoritmo para detectar caídas libres en smartphones. Para calibrar el sistema, se deja caer un teléfono desde la azotea de un edificio de 45 metros de altura.</p>
+            
+            <p class="question">a) ¿Cuánto tiempo tarda el teléfono en llegar al suelo?</p>
+            <p class="question">b) ¿Con qué velocidad impacta?</p>
+            <p class="question">c) Si el sensor debe activar la protección cuando detecta 0.5 segundos de caída libre, ¿desde qué altura se activará?</p>
+            <p class="question">d) ¿Qué distancia habrá recorrido en ese tiempo?</p>
+            
+            <p><em>(Use: g = 10 m/s²)</em></p>
+        </div>
+        
+        <h3>RESOLUCIÓN:</h3>
+        
+        <div class="solution-box">
+            <p><strong>Datos:</strong></p>
+            <ul>
+                <li>h₀ = 45 m</li>
+                <li>v₀ = 0 (se suelta)</li>
+                <li>g = 10 m/s²</li>
+            </ul>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>a) Tiempo de caída:</strong></p>
+            <div class="code-block">y = h₀ - ½gt²
+0 = 45 - 5t²
+t² = 9
+t = 3 segundos</div>
+            <div class="result">Tiempo de caída: 3 segundos</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>b) Velocidad de impacto:</strong></p>
+            <div class="code-block">v = v₀ + gt = 0 + 10(3) = 30 m/s</div>
+            <div class="result">Velocidad de impacto: 30 m/s</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>c) Altura de activación (t = 0.5 s):</strong></p>
+            <div class="code-block">h = h₀ - ½gt²
+h = 45 - 5(0.5)²
+h = 45 - 5(0.25)
+h = 45 - 1.25
+h = 43.75 metros</div>
+            <div class="result">El sensor se activará a 43.75 metros de altura</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>d) Distancia recorrida en 0.5 s:</strong></p>
+            <div class="code-block">d = ½gt² = 5(0.25) = 1.25 metros</div>
+            <div class="result">Habrá recorrido 1.25 metros</div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Problema 4: Robot Móvil con Navegación Vectorial (Vectores 2D + Cinemática)</h2>
+        
+        <div class="problem-statement">
+            <p>Un robot de limpieza autónomo programado con algoritmos de navegación parte del origen y recibe tres comandos de movimiento:</p>
+            <ul>
+                <li><strong>Vector 1:</strong> d₁ = (8i + 6j) metros</li>
+                <li><strong>Vector 2:</strong> d₂ = (-4i + 3j) metros</li>
+                <li><strong>Vector 3:</strong> d₃ = (2i - 7j) metros</li>
+            </ul>
+            
+            <p class="question">a) Determine el vector posición final del robot.</p>
+            <p class="question">b) Calcule la distancia neta recorrida desde el origen.</p>
+            <p class="question">c) Si el robot se mueve a velocidad constante de 0.5 m/s y ejecuta los comandos secuencialmente, ¿cuánto tiempo toma completar la ruta completa? (considere la suma de magnitudes de cada vector)</p>
+            <p class="question">d) Determine el vector que debe seguir el robot para regresar al origen por el camino más corto.</p>
+        </div>
+        
+        <h3>RESOLUCIÓN:</h3>
+        
+        <div class="solution-box">
+            <p><strong>a) Vector posición final:</strong></p>
+            <div class="code-block">r_final = d₁ + d₂ + d₃
+r_final = (8i + 6j) + (-4i + 3j) + (2i - 7j)
+r_final = (8 - 4 + 2)i + (6 + 3 - 7)j
+r_final = 6i + 2j metros</div>
+            <div class="result">Posición final: (6, 2) metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>b) Distancia neta desde el origen:</strong></p>
+            <div class="code-block">|r_final| = √(6² + 2²) = √(36 + 4) = √40 = 2√10
+|r_final| ≈ 6.32 metros</div>
+            <div class="result">Distancia neta: 6.32 metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>c) Tiempo total (suma de magnitudes):</strong></p>
+            <div class="code-block">|d₁| = √(64 + 36) = √100 = 10 m
+|d₂| = √(16 + 9) = √25 = 5 m
+|d₃| = √(4 + 49) = √53 ≈ 7.28 m
+
+Distancia total = 10 + 5 + 7.28 = 22.28 m
+
+Tiempo = distancia/velocidad = 22.28/0.5 = 44.56 segundos</div>
+            <div class="result">Tiempo total: 44.56 segundos</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>d) Vector de regreso:</strong></p>
+            <div class="code-block">d_regreso = -r_final = -6i - 2j metros</div>
+            <div class="result">Vector de regreso: -6i - 2j metros</div>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Problema 5: Simulación de Trayectorias para Videojuego (Cinemática 3D)</h2>
+        
+        <div class="problem-statement">
+            <p>Un desarrollador de videojuegos está programando la física de un proyectil mágico que se lanza desde el punto <strong>P₀(0, 2, 0)</strong> metros con velocidad inicial:</p>
+            <p><strong>v₀</strong> = (15i + 20j + 10k) m/s</p>
+            <p>Considere que actúa la gravedad (g = 10 m/s² en dirección -j).</p>
+            
+            <p class="question">a) Escriba las ecuaciones de posición r(t) = (x(t), y(t), z(t)).</p>
+            <p class="question">b) Determine la posición del proyectil en t = 2 segundos.</p>
+            <p class="question">c) ¿En qué instante alcanza su altura máxima?</p>
+            <p class="question">d) Si el proyectil debe impactar un objetivo en tierra (y = 0) ubicado en coordenadas x = 60 m, z = 40 m, ¿logrará impactarlo? Justifique calculando la posición al momento del impacto.</p>
+        </div>
+        
+        <h3>RESOLUCIÓN:</h3>
+        
+        <div class="solution-box">
+            <p><strong>Datos:</strong></p>
+            <ul>
+                <li>P₀ = (0, 2, 0)</li>
+                <li>v₀ = (15, 20, 10) m/s</li>
+                <li>a = (0, -10, 0) m/s²</li>
+            </ul>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>a) Ecuaciones de posición:</strong></p>
+            <div class="code-block">x(t) = x₀ + v₀ₓt = 0 + 15t = 15t
+y(t) = y₀ + v₀ᵧt - ½gt² = 2 + 20t - 5t²
+z(t) = z₀ + v₀ᵤt = 0 + 10t = 10t</div>
+            <div class="result">r(t) = (15t, 2 + 20t - 5t², 10t) metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>b) Posición en t = 2 s:</strong></p>
+            <div class="code-block">x(2) = 15(2) = 30 m
+y(2) = 2 + 20(2) - 5(4) = 2 + 40 - 20 = 22 m
+z(2) = 10(2) = 20 m</div>
+            <div class="result">Posición en t = 2s: (30, 22, 20) metros</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>c) Altura máxima (cuando vᵧ = 0):</strong></p>
+            <div class="code-block">vᵧ(t) = v₀ᵧ - gt = 20 - 10t = 0
+t = 2 segundos</div>
+            <div class="result">Alcanza altura máxima en t = 2 segundos</div>
+        </div>
+        
+        <div class="solution-box">
+            <p><strong>d) Impacto en el objetivo:</strong></p>
+            
+            <p>Primero encontramos cuándo impacta el suelo (y = 0):</p>
+            <div class="code-block">0 = 2 + 20t - 5t²
+5t² - 20t - 2 = 0
+
+t = [20 ± √(400 + 40)]/10
+t = [20 ± √440]/10
+t = [20 ± 20.98]/10
+
+t₁ = 4.098 s (válido)</div>
+            
+            <p>Posición al impactar:</p>
+            <div class="code-block">x(4.098) = 15(4.098) = 61.47 m
+z(4.098) = 10(4.098) = 40.98 m</div>
+            
+            <div class="result">El proyectil impactará en (61.47, 0, 40.98) metros</div>
+            
+            <p>Comparando con el objetivo (60, 0, 40):</p>
+            <ul>
+                <li>Diferencia en x: 61.47 - 60 = 1.47 m</li>
+                <li>Diferencia en z: 40.98 - 40 = 0.98 m</li>
+            </ul>
+    </div>
+</body>
+</html>
